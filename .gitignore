@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/*.duckdb
+data/*.csv
+dbt_project/logs/
+dbt_project/target/
+dbt_project/dbt_packages/
+.DS_Store
