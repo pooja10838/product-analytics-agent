@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: main
+    description: "Raw tables loaded directly by src/load_duckdb.py in Phase 1"
+    tables:
+      - name: raw_users
+        columns:
+          - name: user_id
+            tests:
+              - not_null
+              - unique
+      - name: raw_events
+        columns:
+          - name: event_id
+            tests:
+              - not_null
+              - unique
+          - name: user_id
+            tests:
+              - not_null

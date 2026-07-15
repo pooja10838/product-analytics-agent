@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: fct_onboarding_funnel
+    description: >
+      Onboarding funnel conversion by signup cohort week. Steps are
+      connect_data -> invite_team -> first_report, each conversion rate
+      calculated against the prior step's completers.
+    columns:
+      - name: signup_week
+        tests: [not_null]
+      - name: cohort_size
+        tests: [not_null]
+
+  - name: fct_weekly_retention
+    description: >
+      Classic cohort retention curve — for each signup cohort week, the
+      percentage of that cohort still active (using any feature) N weeks
+      after signup.
+    columns:
+      - name: signup_week
+        tests: [not_null]
+      - name: retention_pct
+        tests: [not_null]
+
+  - name: fct_feature_adoption
+    description: >
+      Feature adoption rate, sliced by BOTH signup cohort week and calendar
+      activity week, per feature. This granularity is intentional — it is
+      the only view that can surface a cohort-specific, time-bound feature
+      regression (an aggregate "overall feature usage" metric would hide it).
+    columns:
+      - name: signup_week
+        tests: [not_null]
+      - name: feature
+        tests: [not_null]
+      - name: adoption_rate_pct
+        tests: [not_null]
+
+  - name: fct_activation
+    description: >
+      Activation defined as: completed the 'first_report' onboarding step
+      within 7 days of signup. This is a stated, versioned definition —
+      the agent must use this table's definition of "activated," never
+      invent its own.
+    columns:
+      - name: signup_week
+        tests: [not_null]
+      - name: activation_rate_pct
+        tests: [not_null]

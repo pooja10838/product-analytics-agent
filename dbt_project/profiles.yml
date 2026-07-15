@@ -1,0 +1,7 @@
+product_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/product_analytics.duckdb'
+      threads: 4
