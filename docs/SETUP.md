@@ -9,7 +9,7 @@ tracked in a GitHub repo, from zero.
 
 | Tool | Check if installed | Install if missing |
 |---|---|---|
-| Python 3.11+ | `python3 --version` | https://www.python.org/downloads/ |
+| Python 3.12.x | `python3 --version` | https://www.python.org/downloads/ |
 | Git | `git --version` | https://git-scm.com/downloads |
 | GitHub account | — | https://github.com/join |
 | Ollama (for the local LLM, needed from Phase 3 onward) | `ollama --version` | https://ollama.com/download |
